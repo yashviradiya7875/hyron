@@ -9,6 +9,9 @@
   --shard-ratio: 19.8 / 29.22;
   --shard-cut: polygon(21.97% 0, 100% 0, 100% 100%, 0 100%, 0 17.97%);
 
+  /* Closest free match to Aeonik. See README to switch to licensed Aeonik files. */
+  --font: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(1.25rem, 4vw, 5rem);
 }
@@ -29,7 +32,8 @@ body {
 
 body {
   color: var(--white);
-  font-family: 'Archivo Variable', 'Arial', sans-serif;
+  font-family: var(--font);
+  word-spacing: 0.08em;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -38,6 +42,24 @@ body {
 img,
 svg {
   display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 a {

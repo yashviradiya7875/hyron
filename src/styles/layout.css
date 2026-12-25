@@ -19,20 +19,18 @@
 .header {
   position: relative;
   z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
 .main {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   min-height: 0;
+  isolation: isolate;
 }
 
 .intro {
-  position: relative;
-  z-index: 2;
+  /* Size of "electric."; the line above is set to the same width */
+  --type: min(24vw, 13vh, 11rem);
   padding-block: clamp(1rem, 4vh, 3rem) clamp(0.75rem, 2.5vh, 2rem);
 }
 
@@ -40,51 +38,51 @@
   position: relative;
   container-type: size;
   margin-inline: calc(var(--gutter) * -1);
-  --shard-h: min(100cqh, 118cqw);
-  --bike-w: min(94cqw, 118cqh);
+}
+
+.stage > * {
+  --bike-w: min(98cqw, 142cqh);
+  --shard-h: min(100cqh, 112cqw);
 }
 
 .footer {
   position: relative;
   z-index: 2;
-  display: grid;
-  gap: clamp(0.5rem, 1.6vh, 1.25rem);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
   padding-top: clamp(1.5rem, 5vh, 4rem);
 }
 
-@media (orientation: portrait) and (min-width: 600px) {
-  .footer {
-    grid-template-columns: 1fr auto;
-    align-items: last baseline;
-  }
-}
-
 @media (orientation: landscape) {
-  /* The shard owns the right side, so the descriptor sits with the logo */
-  .header {
-    justify-content: flex-start;
-    gap: clamp(1rem, 2vw, 2.5rem);
-  }
-
   .main {
-    grid-template: minmax(0, 1fr) / minmax(0, 36fr) minmax(0, 64fr);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 
   .intro {
+    --type: min(7vw, 15vh, 10rem);
+    grid-area: 1 / 1;
+    z-index: 1;
     align-self: center;
-    padding-block: 0 6vh;
+    justify-self: start;
+    padding-block: 0 13vh;
   }
 
+  /* The bike takes three quarters of the screen; the tail stops short of the headline */
   .stage {
+    grid-area: 1 / 1;
+    width: calc(76% + var(--gutter));
+    justify-self: end;
     margin-inline: 0 calc(var(--gutter) * -1);
     margin-top: clamp(-1.5rem, -2vh, 0rem);
+  }
+
+  .stage > * {
+    --bike-w: min(98cqw, 142cqh);
     --shard-h: 100cqh;
-    --bike-w: min(94cqw, 122cqh);
   }
 
   .footer {
-    grid-template-columns: 1fr auto;
-    align-items: last baseline;
     padding-top: clamp(1.25rem, 6vh, 4.5rem);
   }
 }

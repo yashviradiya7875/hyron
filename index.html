@@ -9,7 +9,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="HYRON Electric | Coming soon" />
     <meta property="og:description" content="The road ahead is electric. A new motorcycle from HYRON is on its way." />
+    <!-- Use the full https:// address here once the domain is live -->
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Hides content until the entrance starts. Without JS the page renders complete. -->
     <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -17,6 +23,7 @@
   </head>
   <body>
     <div class="page">
+      <canvas class="smoke smoke--back" aria-hidden="true"></canvas>
       <header class="header">
         <svg class="logo" viewBox="0 0 553.13 72.51" role="img" aria-label="HYRON">
           <path class="logo__letter" fill="currentColor" d="M78.36 -0.01L78.36 27.14L19.78 27.14L19.78 -0.01L0 -0.01L0 72.5L19.78 72.5L19.78 43.28L82.71 43.28L98.16 24.64L98.16 -0.01Z"/>
@@ -26,30 +33,27 @@
           <path class="logo__letter" fill="currentColor" d="M533.27 0L533.27 50.91L470.6 0L450.83 0L450.83 72.5L470.6 72.5L470.6 21.63L533.27 72.5L553.12 72.5L553.12 0Z"/>
           <path class="logo__shard" fill="#08F9EC" d="M98.16 43.28L98.16 72.5L78.36 72.5L78.36 48.53L82.71 43.28Z"/>
         </svg>
-        <p class="header__note" data-reveal>Electric motorcycles</p>
       </header>
 
       <main class="main">
         <div class="intro">
           <h1 class="headline">
-            <span class="word"><span>The</span></span>
-            <span class="word"><span>road</span></span>
-            <span class="word"><span>ahead</span></span>
-            <span class="word"><span>is</span></span>
-            <span class="word"><span>electric.</span></span>
+            <span class="headline__lead"><span class="word"><span>The</span></span> <span class="word"><span>road</span></span> <span class="word"><span>ahead</span></span> <span class="word"><span>is</span></span></span>
+            <span class="headline__key"><span class="word"><span>electric.</span></span></span>
           </h1>
           <p class="lede" data-reveal>A new electric motorcycle from HYRON is on its way. Call or write to find out more.</p>
         </div>
 
         <div class="stage">
           <div class="haze" aria-hidden="true"></div>
+          <div class="floor" aria-hidden="true"></div>
 
           <div class="shard">
-            <div class="shard__panel" data-depth="0.4">
-              <p class="soon">
-                <span class="word"><span>Coming</span></span>
-                <span class="word"><span>soon</span></span>
-              </p>
+            <div class="shard__panel">
+              <div class="shard__glass"></div>
+              <div class="shard__flash"></div>
+              <!-- Engraved: the rims are drawn by .soon, the frosted face by the span -->
+              <p class="soon" data-text="Coming soon"><span>Coming soon</span></p>
             </div>
             <div class="shard__pool" aria-hidden="true"></div>
           </div>
@@ -58,32 +62,42 @@
           <div class="bike">
             <div class="bike__body" data-depth="1">
               <img class="bike__reflection" src="/src/images/bike-reflection.webp" width="1000" height="242" alt="" />
-              <picture>
-                <source media="(max-width: 600px) and (max-resolution: 2.5dppx)" srcset="/src/images/bike-off-1000.webp" />
-                <img class="bike__off" src="/src/images/bike-off-1800.webp" width="1800" height="1074" alt="" />
-              </picture>
-              <picture>
-                <source media="(max-width: 600px) and (max-resolution: 2.5dppx)" srcset="/src/images/bike-lit-1000.webp" />
-                <img class="bike__lit" src="/src/images/bike-lit-1800.webp" width="1800" height="1074" fetchpriority="high"
-                  alt="Teaser silhouette of an electric motorcycle, backlit in cyan" />
-              </picture>
+              <img class="bike__off" src="/src/images/bike-off-1800.webp"
+                srcset="/src/images/bike-off-1000.webp 1000w, /src/images/bike-off-1800.webp 1800w, /src/images/bike-off-2400.webp 2400w"
+                sizes="(orientation: landscape) 74vw, 98vw" width="1800" height="1074" alt="" />
+              <img class="bike__spin" src="/src/images/bike-spin-1800.webp"
+                srcset="/src/images/bike-spin-1000.webp 1000w, /src/images/bike-spin-1800.webp 1800w, /src/images/bike-spin-2400.webp 2400w"
+                sizes="(orientation: landscape) 74vw, 98vw" width="1800" height="1074" alt="" />
+              <img class="bike__lit" src="/src/images/bike-lit-1800.webp"
+                srcset="/src/images/bike-lit-1000.webp 1000w, /src/images/bike-lit-1800.webp 1800w, /src/images/bike-lit-2400.webp 2400w"
+                sizes="(orientation: landscape) 74vw, 98vw" width="1800" height="1074" fetchpriority="high" alt="Teaser silhouette of an electric motorcycle, backlit in cyan" />
             </div>
           </div>
         </div>
       </main>
 
+      <canvas class="smoke smoke--front" aria-hidden="true"></canvas>
+
       <footer class="footer">
         <address class="contact">
-          <a class="contact__link" href="tel:+917874298000" data-reveal>
-            <span class="contact__label">Call</span>
-            <span class="contact__value">+91 78742 98000</span>
-          </a>
-          <a class="contact__link" href="mailto:hyronelectric@gmail.com" data-reveal>
-            <span class="contact__label">Write</span>
-            <span class="contact__value">hyronelectric@gmail.com</span>
-          </a>
+          <div class="contact__item" data-reveal>
+            <a class="contact__link" href="tel:+917874298000"><span>+91 78742 98000</span></a>
+            <button class="copy" type="button" data-copy="+917874298000" aria-label="Copy phone number"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="copy__sheet" d="M9 9h10v11H9zM5 15V4h10" /><path class="copy__done" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+          </div>
+          <div class="contact__item" data-reveal>
+            <a class="contact__link" href="mailto:hyronelectric@gmail.com"><span>hyronelectric@gmail.com</span></a>
+            <button class="copy" type="button" data-copy="hyronelectric@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="copy__sheet" d="M9 9h10v11H9zM5 15V4h10" /><path class="copy__done" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+          </div>
         </address>
-        <p class="footer__legal" data-reveal>&copy; <span data-year>2026</span> HYRON Electric</p>
+        <p class="visually-hidden" role="status" data-copy-status></p>
+        <div class="social">
+          <a class="social__link" href="https://www.instagram.com/hyronelectric/" target="_blank" rel="noopener" aria-label="HYRON on Instagram" data-reveal>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" /><path pathLength="1" d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0-7 0" /><path pathLength="1" d="M16.6 7.4v.01" /></svg>
+          </a>
+          <a class="social__link" href="https://wa.me/917874298000" target="_blank" rel="noopener" aria-label="Chat with HYRON on WhatsApp" data-reveal>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.6 20.4l1.3-4.2a8.4 8.4 0 1 1 3 2.9z" /><path pathLength="1" d="M9 9.6a.5.5 0 0 0 1 0V8.7a.5.5 0 0 0-1 0v.9a5 5 0 0 0 5 5h.9a.5.5 0 0 0 0-1H14a.5.5 0 0 0 0 1" /></svg>
+          </a>
+        </div>
       </footer>
     </div>
   </body>

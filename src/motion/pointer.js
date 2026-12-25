@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 
 const TRAVEL = 14; // px at the screen edge, for depth 1
 
-/** Shifts the bike and the wall by different amounts so the scene has depth. Mouse only. */
+/** Shifts [data-depth] layers against the fixed wall so the scene has depth. Mouse only. */
 export function trackPointer(reducedMotion) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
