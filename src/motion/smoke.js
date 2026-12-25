@@ -136,6 +136,7 @@ const fragmentShader = /* glsl */ `
 /**
  * Smoke, horizon and wet floor behind the bike, with thin mist in front of it.
  * One WebGL context draws both layers; the front one is copied to a 2D canvas above the bike.
+ * Sets `has-smoke` on the root element while it is running.
  * Returns `light.power`, which the entrance animates when the headlamp strikes.
  */
 export async function createSmoke({ still = false } = {}) {
@@ -162,6 +163,7 @@ export async function createSmoke({ still = false } = {}) {
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
   let quality = 1;
+  let lost = false;
 
   function resize() {
     const { innerWidth: width, innerHeight: height } = window;
@@ -182,6 +184,7 @@ export async function createSmoke({ still = false } = {}) {
   }
 
   function draw() {
+    if (lost) return;
     uniforms.uFront.value = 1;
     renderer.render(scene, camera);
     context.clearRect(0, 0, front.width, front.height);
@@ -193,6 +196,21 @@ export async function createSmoke({ still = false } = {}) {
   resize();
   await renderer.compileAsync(scene, camera);
   draw();
+
+  // Phones may take the GPU away at any time. Fall back to the CSS atmosphere until it returns.
+  const show = () => document.documentElement.classList.toggle('has-smoke', !lost);
+  back.addEventListener('webglcontextlost', () => {
+    lost = true;
+    show();
+  });
+  back.addEventListener('webglcontextrestored', () => {
+    lost = false;
+    resize();
+    draw();
+    show();
+  });
+  lost = renderer.getContext().isContextLost();
+  show();
 
   const light = {
     get power() {

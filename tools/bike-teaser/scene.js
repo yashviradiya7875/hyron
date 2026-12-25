@@ -10,7 +10,8 @@ const satin=M(0x0d0e10,.45,.6), metal=M(0x3a3d42,.3,1), dark=M(0x050506,.6,.2), 
 const CY=0x08f9ec;
 const lamp=new THREE.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveIntensity:0});
 const cyan=new THREE.MeshStandardMaterial({color:0x021010,emissive:new THREE.Color(CY),emissiveIntensity:0});
-const mark=M(0x060607,.5,0),markCyan=M(0x060607,.5,0);
+// badge: satin aluminium letters, cyan enamel shard
+const mark=M(0x8f9496,.34,1),markCyan=M(0x067f79,.3,0,{clearcoat:1,clearcoatRoughness:.1});
 const bike=new THREE.Group();
 const add=(g,m,p,r)=>{const o=new THREE.Mesh(g,m);if(p)o.position.copy(p);if(r)o.rotation.set(...r);bike.add(o);return o};
 const tube=(a,b,r,m,r2=r)=>{const d=b.clone().sub(a);const o=add(new THREE.CylinderGeometry(r2,r,d.length(),40),m,a.clone().addScaledVector(d,.5));o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
@@ -72,12 +73,15 @@ add(new THREE.CylinderGeometry(.125,.125,.27,96),satin,V(.60,.42,0),[Math.PI/2,0
 lathe([[0,-.01],[.085,-.01],[.095,0],[.095,.01],[.11,.012]],metal,V(.60,.42,.135));
 for(let i=0;i<4;i++)lathe([[.03+.017*i,.148],[.034+.017*i,.152],[.038+.017*i,.148]],dark,V(.60,.42,0));
 ext([[.72,.285],[.95,.275],[1.055,.385],[1.09,.60],[1.0,.76],[.62,.76],[.60,.62],[.69,.50]],.25,satin,0,.022);ext([[.755,.30],[.93,.292],[1.02,.385],[1.045,.55],[.80,.60],[.72,.50]],.285,satin,0,.014);
-for(let i=0;i<6;i++){const y=.345+i*.034,a=.768-i*.006,b=.972+i*.011;ext([[a,y+.018],[b,y],[b+.004,y+.011],[a-.002,y+.029]],.305,metal,0,.004)}
+for(let i=0;i<6;i++){const y=.345+i*.034,a=Math.max(.768-i*.006,.72+(y+.03-.50)*.8+.022),b=.972+i*.011;ext([[a,y+.018],[b,y],[b+.004,y+.011],[a-.002,y+.029]],.305,metal,0,.004)}
 ext([[.60,.285],[.70,.25],[.96,.235],[1.075,.36],[1.03,.35],[.945,.272],[.72,.285]],.2,paint,0,.01);
 // HYRON logo on the battery panel (original artwork) and fasteners
-{const k=.262/553.13;for(const sd of[1,-1]){const g=new THREE.Group();new SVGLoader().parse(logoSvg.replace(/currentColor/g,'#fff')).paths.forEach((p,i)=>SVGLoader.createShapes(p).forEach(sh=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:4,bevelEnabled:false,curveSegments:16}),i===5?markCyan:mark);g.add(m)}));
- g.scale.set(k*sd,-k,k*sd);g.position.set(sd>0?.765:1.027,.682,sd*.1475);bike.add(g);g.traverse(o=>{if(o.material)o.material.side=2})}
- for(const z of[-1,1]){for(const[x,y]of[[1.0,.735],[1.055,.60],[.765,.325],[.925,.315]])add(new THREE.CylinderGeometry(.0065,.0065,.006,6),metal,V(x,y,z*.146),[Math.PI/2,0,0]);
+const badgeW=.25,badgeX=.873,badgeY=.664,badgeZ=.125;
+{const k=badgeW/553.13;for(const sd of[1,-1]){const g=new THREE.Group();new SVGLoader().parse(logoSvg.replace(/currentColor/g,'#fff')).paths.forEach((p,i)=>SVGLoader.createShapes(p).forEach(sh=>{
+  // the bevel is cut inwards, so the outline stays exactly the logo's
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:i===5?6:8,bevelEnabled:true,bevelThickness:2.2,bevelSize:1.9,bevelOffset:-1.9,bevelSegments:5,curveSegments:24}),i===5?markCyan:mark);m.castShadow=m.receiveShadow=true;g.add(m)}));
+ g.scale.set(k*sd,-k,k*sd);g.position.set(badgeX-sd*badgeW/2,badgeY+72.51*k/2,sd*(badgeZ+2.2*k));bike.add(g)}
+ for(const z of[-1,1]){for(const[x,y]of[[1.0,.735],[1.055,.60],[.765,.325],[.925,.315]])add(new THREE.CylinderGeometry(.0065,.0065,.006,6),metal,V(x,y,z*(y>.5?.1275:.1455)),[Math.PI/2,0,0]);
   for(const[x,y]of[[.545,.50],[.60,.60],[.655,.735],[1.03,.885]])add(new THREE.CylinderGeometry(.007,.007,.006,6),metal,V(x,y,z*.149),[Math.PI/2,0,0])}}
 // frame spars
 for(const z of[-.135,.135]){ext([[.50,.50],[.57,.47],[.66,.71],[1.06,.84],[1.09,.93],[1.0,.93],[.60,.78]],.026,paint,z,.009)}
@@ -108,7 +112,7 @@ for(const z of[-1,1])curve([V(-.17,.992,z*.034),V(-.08,.972,z*.077),V(.03,.935,z
 
 const Q=new URLSearchParams(location.search),W=+Q.get('w'),H=+Q.get('h'),N=+Q.get('n'),yaw=+(Q.get('yaw')??.36),lit=Q.get('lit')==='1',refl=Q.get('refl')==='1';
 if(lit){lamp.emissiveIntensity=9;cyan.emissiveIntensity=2.2}else{lamp.color.set(0x101214);}
-const cine=Q.get('cine')==='1';if(cine){paint.color.set(0x17191a);satin.color.set(0x1b1d1e);satin.metalness=.45;satin.roughness=.42;dark.color.set(0x0d0e0f);rubber.color.set(0x141516);seatM.color.set(0x111213);metal.color.set(0x74787a);disc.color.set(0x4a4d4f);mark.color.set(0xd8dcdc);mark.emissive.set(0xffffff);mark.emissiveIntensity=.62;markCyan.color.set(CY);markCyan.emissive.set(CY);markCyan.emissiveIntensity=.95}
+const cine=Q.get('cine')==='1';if(cine){paint.color.set(0x17191a);satin.color.set(0x1b1d1e);satin.metalness=.45;satin.roughness=.42;dark.color.set(0x0d0e0f);rubber.color.set(0x141516);seatM.color.set(0x111213);metal.color.set(0x74787a);disc.color.set(0x4a4d4f);mark.color.set(0xb2b7b9);markCyan.color.set(0x04a69d);markCyan.emissive.set(CY);markCyan.emissiveIntensity=.12}
 const scene=new THREE.Scene();bike.position.set(-.71,0,0);
 const root=new THREE.Group();root.add(bike);root.rotation.y=yaw;if(refl){root.scale.y=-1}scene.add(root);
 const area=(c,i,w,h,p,t)=>{const l=new THREE.RectAreaLight(c,i,w,h);l.position.copy(p);l.lookAt(t);scene.add(l)};
@@ -122,6 +126,10 @@ const cam=new THREE.PerspectiveCamera(17,W/H,.1,50);cam.position.set(0,.72,7);ca
 cam.lookAt(0,+(Q.get('ly')??.36),0);
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.setClearAlpha(0);r.toneMapping=THREE.NeutralToneMapping;document.body.style.margin=0;document.body.append(r.domElement);
 scene.background=null;
+// a soft lamp just above the badge: falls off across the letters and casts their shadow on the panel
+if(cine&&!refl){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ const s=new THREE.SpotLight(0xffffff,+(Q.get('bl')??1.2),0,.5,1,2);s.position.set(badgeX-.16,badgeY+.30,badgeZ+.24);s.target.position.set(badgeX+.01,badgeY-.01,badgeZ);bike.add(s,s.target);
+ s.castShadow=true;s.shadow.mapSize.set(4096,4096);s.shadow.camera.near=.1;s.shadow.camera.far=1.2;s.shadow.radius=5;s.shadow.bias=-.0004;bike.traverse(o=>{if(o.isMesh)o.receiveShadow=true})}
 
 // studio environment: emissive panels only, so reflections read as softboxes
 const env=new THREE.Scene();const pan=(c,i,w,h,p)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));p.y*=sy;m.position.copy(p);m.lookAt(0,0,0);env.add(m)};

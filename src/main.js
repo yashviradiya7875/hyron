@@ -13,7 +13,6 @@ const smoke = import('./motion/smoke.js')
   .then(({ createSmoke }) => createSmoke({ still: reducedMotion.matches }))
   .then((scene) => {
     light = scene.light;
-    root.classList.add('has-smoke');
   })
   .catch(() => {});
 

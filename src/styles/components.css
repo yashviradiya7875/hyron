@@ -161,6 +161,12 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  /* A canvas without a working WebGL context can paint white, so it only shows while smoke runs */
+  visibility: hidden;
+}
+
+.has-smoke .smoke {
+  visibility: visible;
 }
 
 .smoke--front {
@@ -285,6 +291,7 @@
 }
 
 .contact__link {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -357,8 +364,32 @@
   transition: stroke-dashoffset 0.5s var(--ease);
 }
 
+/* Copyright and designer credit: the quietest line on the page */
+.legal {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 1.4em;
+  font-size: 0.6875rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--white-soft);
+}
+
+.credit {
+  display: block;
+  padding-block: 0.75em;
+}
+
+.credit b {
+  font-weight: 500;
+  transition: color 0.4s var(--ease);
+}
+
 .social {
   display: flex;
+  justify-self: end;
   /* Optical: the icons, not their tap areas, meet the page margin */
   margin-right: -12px;
 }
@@ -388,6 +419,10 @@
     transform-origin: left;
   }
 
+  .credit:hover b {
+    color: var(--cyan);
+  }
+
   .social__link:hover {
     color: var(--cyan);
   }
@@ -415,8 +450,21 @@
 }
 
 .contact__link:active,
+.credit:active b,
 .social__link:active {
   color: var(--cyan);
+}
+
+/* No room for three in a row: the copyright line closes the page */
+@media (max-width: 1099px) {
+  .footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .legal {
+    grid-area: 2 / 1 / auto / -1;
+    margin-top: clamp(0px, 0.8vh, 8px);
+  }
 }
 
 /* Phones */
@@ -450,7 +498,6 @@
   .lede {
     display: none;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
