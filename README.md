@@ -28,6 +28,6 @@ Keep the 1800 x 1074 framing with the tyres near the bottom edge, or update the 
 
 The page uses Instrument Sans (free, open licence), the closest match to Aeonik. To use Aeonik itself, buy a web licence from CoType Foundry, add the files with an `@font-face` rule in `src/styles/base.css`, and put `'Aeonik'` first in `--font`.
 
-## Before launch
+## Domain
 
-In `index.html`, change `og:image` from `/og.jpg` to the full address, such as `https://your-domain.com/og.jpg`. WhatsApp and Facebook need it to show the preview picture.
+The share picture (`og:image` in `index.html`) uses the full address `https://www.hyronelectric.com/og.jpg`. Update it if the domain changes.
