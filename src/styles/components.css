@@ -1,0 +1,262 @@
+/* Header */
+.logo {
+  width: clamp(7.5rem, 11vw, 11.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.header__note {
+  font-size: clamp(0.8125rem, 1vw, 1rem);
+  color: var(--white-soft);
+}
+
+/* Type */
+.headline {
+  font-size: min(9vw, 6vh, 4.5rem);
+  font-weight: 560;
+  font-stretch: 125%;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  max-width: 9.2em;
+}
+
+/* Each word rides up from behind its own edge. Padding keeps descenders and side bearings inside the mask. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.16em;
+  margin: -0.06em -0.08em -0.16em;
+  vertical-align: top;
+}
+
+.word > span {
+  display: inline-block;
+}
+
+.lede {
+  margin-top: clamp(0.5rem, 1.6vh, 1.5rem);
+  max-width: 34ch;
+  font-size: clamp(0.9375rem, 1.15vw, 1.1875rem);
+  color: var(--white-soft);
+  text-wrap: pretty;
+}
+
+/* Shard: the light wall behind the bike */
+.shard {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: var(--shard-h);
+  aspect-ratio: var(--shard-ratio);
+  translate: -50% 0;
+  container-type: size;
+}
+
+.shard__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  clip-path: var(--shard-cut);
+}
+
+.shard__pool {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 26cqh;
+  background: linear-gradient(var(--cyan), transparent 85%);
+  opacity: 0.2;
+  filter: blur(6px);
+}
+
+.soon {
+  position: absolute;
+  top: 4.5cqw;
+  right: 6cqw;
+  color: var(--black);
+  font-size: 15.5cqw;
+  font-weight: 640;
+  font-stretch: 125%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-align: right;
+}
+
+.soon .word {
+  display: block;
+}
+
+/* Spill from the wall into the room */
+.haze {
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    radial-gradient(38% 46% at 42% 52%, rgb(8 249 236 / 0.2), transparent 100%),
+    radial-gradient(34% 40% at 62% 64%, rgb(8 249 236 / 0.14), transparent 100%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.1);
+  }
+}
+
+/* Bike: tyres meet the floor at 94.3% of the image height */
+.bike {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--bike-w);
+  aspect-ratio: 1800 / 1074;
+  translate: -50% 5.7%;
+}
+
+.bike__body,
+.bike__body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Own layers, so the entrance only moves and fades textures */
+.haze,
+.shard__pool,
+.bike__body,
+.bike__lit {
+  will-change: transform, opacity;
+}
+
+.bike__body .bike__reflection {
+  inset: 93.2% 0 auto;
+  height: 40.5%;
+}
+
+/* Contact */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.contact__link {
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+}
+
+.contact__label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--white-soft);
+  transition: color 0.4s var(--ease);
+}
+
+.contact__value {
+  position: relative;
+  padding-left: 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
+  font-weight: 540;
+  font-stretch: 112%;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  transition: translate 0.5s var(--ease);
+}
+
+/* A small shard slides in ahead of the value */
+.contact__value::before {
+  content: '';
+  position: absolute;
+  left: -0.95em;
+  bottom: 0.32em;
+  height: 0.74em;
+  aspect-ratio: var(--shard-ratio);
+  background: var(--cyan);
+  clip-path: var(--shard-cut);
+  scale: 1 0;
+  transform-origin: bottom;
+  transition: scale 0.5s var(--ease);
+}
+
+@media (hover: hover) {
+  .contact__link:hover .contact__value {
+    translate: 0.95em 0;
+  }
+
+  .contact__link:hover .contact__value::before {
+    scale: 1;
+  }
+
+  .contact__link:hover .contact__label {
+    color: var(--cyan);
+  }
+}
+
+.contact__link:focus-visible .contact__label,
+.contact__link:active .contact__label {
+  color: var(--cyan);
+}
+
+.footer__legal {
+  font-size: 0.8125rem;
+  color: var(--white-soft);
+}
+
+/* Phones */
+@media (orientation: portrait) and (max-width: 599px) {
+  .contact {
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+
+  .contact__value {
+    font-size: clamp(0.875rem, 4.1vw, 1.0625rem);
+    font-stretch: 100%;
+  }
+}
+
+/* Short portrait screens: the picture earns the space, not the paragraph */
+@media (orientation: portrait) and (max-height: 620px) {
+  .lede {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) {
+  .headline {
+    font-size: min(5.5vw, 11vh, 7rem);
+    max-width: 5.2em;
+  }
+}
+
+/* Phones on their side */
+@media (orientation: landscape) and (max-height: 480px) {
+  .header__note {
+    display: none;
+  }
+
+  .lede {
+    display: none;
+  }
+
+  .contact__label {
+    display: none;
+  }
+
+  .contact__value {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

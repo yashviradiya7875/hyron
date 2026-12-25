@@ -1,0 +1,6 @@
+{
+  "name": "hyron-bike-teaser",
+  "private": true,
+  "type": "module",
+  "dependencies": { "esbuild": "*", "puppeteer-core": "*", "three": "0.170.0" }
+}

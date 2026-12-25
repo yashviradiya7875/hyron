@@ -1,0 +1,90 @@
+/*
+  One screen, two compositions.
+  Portrait: headline, stage and contact stack.
+  Landscape: headline on the left, stage on the right, contact along the floor.
+  The stage is a size container, so the bike and shard always fit the space left over.
+*/
+.page {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: max(clamp(1rem, 3.2vh, 2.25rem), env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(clamp(0.875rem, 3.2vh, 2.25rem), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  overflow: clip;
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.intro {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(1rem, 4vh, 3rem) clamp(0.75rem, 2.5vh, 2rem);
+}
+
+.stage {
+  position: relative;
+  container-type: size;
+  margin-inline: calc(var(--gutter) * -1);
+  --shard-h: min(100cqh, 118cqw);
+  --bike-w: min(94cqw, 118cqh);
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(0.5rem, 1.6vh, 1.25rem);
+  padding-top: clamp(1.5rem, 5vh, 4rem);
+}
+
+@media (orientation: portrait) and (min-width: 600px) {
+  .footer {
+    grid-template-columns: 1fr auto;
+    align-items: last baseline;
+  }
+}
+
+@media (orientation: landscape) {
+  /* The shard owns the right side, so the descriptor sits with the logo */
+  .header {
+    justify-content: flex-start;
+    gap: clamp(1rem, 2vw, 2.5rem);
+  }
+
+  .main {
+    grid-template: minmax(0, 1fr) / minmax(0, 36fr) minmax(0, 64fr);
+  }
+
+  .intro {
+    align-self: center;
+    padding-block: 0 6vh;
+  }
+
+  .stage {
+    margin-inline: 0 calc(var(--gutter) * -1);
+    margin-top: clamp(-1.5rem, -2vh, 0rem);
+    --shard-h: 100cqh;
+    --bike-w: min(94cqw, 122cqh);
+  }
+
+  .footer {
+    grid-template-columns: 1fr auto;
+    align-items: last baseline;
+    padding-top: clamp(1.25rem, 6vh, 4.5rem);
+  }
+}
